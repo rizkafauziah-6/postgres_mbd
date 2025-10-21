@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres_rizka:
+    image: postgres:15
+    container_name: postgres_rizka
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "22075:5432"   
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin_rizka:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_rizka
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "44075:80"    
+    depends_on:
+      - postgres_rizka
+
+volumes:
+  postgres_data:
